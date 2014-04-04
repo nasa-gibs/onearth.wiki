@@ -1,0 +1,154 @@
+The OnEarth module is implemented to analyze request URLs to provide detailed error information if a valid tile cannot be returned.  Exceptions are returned in the following format:
+
+ <nowiki><?xml version="1.0" encoding="UTF-8"?>
+ <ExceptionReport xmlns="http://www.opengis.net/ows/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.opengis.net/ows/1.1.0/owsExceptionReport.xsd" version="1.1.0" xml:lang="en">
+    <Exception exceptionCode="MissingParameterValue" locator="FORMAT">
+        <ExceptionText>Missing FORMAT parameter</ExceptionText>
+    </Exception>
+    <Exception exceptionCode="InvalidParameterValue" locator="TILEROW">
+        <ExceptionText>TILEROW is not a valid integer</ExceptionText>
+    </Exception>
+    <Exception exceptionCode="InvalidParameterValue" locator="TILECOL">
+        <ExceptionText>TILECOL is not a valid integer</ExceptionText>
+    </Exception>
+ </ExceptionReport><nowiki>
+
+Note that he response may contain multiple exceptions.  However, the HTTP status code for the first exception will be returned.  The following table outlines the success and failure cases handled by the WMTS OnEarth module.  
+
+{|
+! Action
+! Result
+! Exception code value
+! Code
+! Locator value
+! Exception text
+! Notes
+|-
+| Server error
+| Exception
+| NoApplicableCode
+| 500
+| 
+| Internal server error
+| 
+|- 
+| Malformed REST URL
+| Exception
+| FileNotFound
+| 404
+| 
+| File not found
+| 
+|- 
+| Missing required parameter (SERVICE, REQUEST, VERSION, LAYER, FORMAT, TILEMATRIXSET, TILEMATRIX, TILEROW, TILECOL)
+| Exception
+| MissingParameterValue
+| 400
+| Name of missing parameter
+| Missing [*] parameter
+| STYLE defaults to blank value when not provided.
+|-
+| Invalid SERVICE value
+| Exception
+| InvalidParameterValue
+| 400
+| SERVICE
+| Unrecognized service	 
+| 
+|-
+| Invalid REQUEST value
+| Exception
+| OperationNotSupported
+| 501
+| REQUEST
+| The request type is not supported
+| 
+|- 
+| Invalid VERSION value
+| Exception
+| InvalidParameterValue
+| 400
+| VERSION
+| VERSION [version] is invalid
+| 
+|-
+| Invalid LAYER value
+| Exception
+| InvalidParameterValue
+| 400
+| LAYER
+| LAYER [layer_name] does not exist
+| In the off chance that the layer does exists but not for the version specified: LAYER [layer_name] does not exist for VERSION [version]
+|-
+| Invalid parameter value (STYLE, FORMAT, TILEMATRIXSET)
+| Exception
+| InvalidParameterValue
+| 400
+| Name of parameter with invalid value
+| [*] is invalid for LAYER [layer_name]
+| Only tests against what is valid for the provided layer.
+|-
+| Invalid (non-positive integer) parameter value (TILEMATRIX, TILEROW, TILECOL)
+| Exception
+| InvalidParameterValue
+| 400
+| Name of parameter with invalid value
+| [TILEMATRIX/TILEROW/TILECOL] is not a valid integer TILEMATRIX/TILEROW/TILECOL must be integers.
+| See "Tile out of range" for out of bounds TILEROW/TILECOL
+|-
+| Invalid TILEMATRIX value
+| Exception
+| InvalidParameterValue
+| 400
+| TILEMATRIX
+| Invalid TILEMATRIX
+| Tests against the number of available levels in the layer config.
+|-
+| Tile out of range (TILEROW, TILECOL)
+| Exception
+| TileOutOfRange
+| 400
+| TILEROW or TILECOL
+| [TILEROW/TILECOL] is out of range, maximum value is []
+| Will return two exceptions if both parameters are out of range. Previously returned a blank tile to make it easier to handle for clients.
+|-
+| Invalid TIME format
+| Exception
+| InvalidParameterValue
+| 400
+| TIME	
+| Invalid time format (must be YYYY-MM-DD) TIME must be YYYY-MM-DD 
+| 
+|-
+| Date out of range (before start date or after end)
+| Blank Tile
+|
+| w00
+|
+| 
+| 
+|-
+| Valid layer, missing tile
+| Blank tile
+| 
+| 200
+| 
+|  
+| 
+|-
+| Unknown parameter
+| Tile
+| 
+| 200
+| 
+| 
+| Unknown parameters are ignored.
+|-
+| Valid request
+| Tile
+|  
+| 200
+|  
+|  
+|
+|} 
