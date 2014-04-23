@@ -87,7 +87,7 @@ Note that he response may contain multiple exceptions.  However, the HTTP status
 | InvalidParameterValue
 | 400
 | Name of parameter with invalid value
-| [TILEMATRIX/TILEROW/TILECOL] is not a valid integer TILEMATRIX/TILEROW/TILECOL must be integers.
+| [TILEMATRIX/TILEROW/TILECOL] is not a valid integer.
 |-
 | Invalid TILEMATRIX value
 | Exception
@@ -108,7 +108,7 @@ Note that he response may contain multiple exceptions.  However, the HTTP status
 | InvalidParameterValue
 | 400
 | TIME	
-| Invalid time format (must be YYYY-MM-DD) TIME must be YYYY-MM-DD 
+| Invalid time format (must be YYYY-MM-DD) 
 |-
 | Date out of range (before start date or after end)
 | Blank Tile
