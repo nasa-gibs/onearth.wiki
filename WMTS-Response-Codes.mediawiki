@@ -66,21 +66,21 @@ Note that he response may contain multiple exceptions.  However, the HTTP status
 | InvalidParameterValue
 | 400
 | VERSION
-| VERSION [version] is invalid
+| VERSION is invalid
 |-
 | Invalid LAYER value
 | Exception
 | InvalidParameterValue
 | 400
 | LAYER
-| LAYER [layer_name] does not exist
+| LAYER does not exist
 |-
 | Invalid parameter value (STYLE, FORMAT, TILEMATRIXSET)
 | Exception
 | InvalidParameterValue
 | 400
 | Name of parameter with invalid value
-| [*] is invalid for LAYER [layer_name]
+| [STYLE/FORMAT/TILEMATRIXSET] is invalid for LAYER
 |-
 | Invalid (non-positive integer) parameter value (TILEMATRIX, TILEROW, TILECOL)
 | Exception
