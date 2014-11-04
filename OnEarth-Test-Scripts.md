@@ -12,37 +12,37 @@ cd src/mrfgen
 
 The script will generate three MRF files:
 
-    A global paletted PNG in Geographic projection
-    A tiled RGBA JPEG in Polar Stereographic North projection
-    A Blue Marble PNG in Web Mercator projection
+* A global paletted PNG in Geographic projection
+* A tiled RGBA JPEG in Polar Stereographic North projection
+* A Blue Marble PNG in Web Mercator projection
 
 The following items are tested:
 
-    PNG MRF can be produced
-    JPEG MRF can be produced
-    MRF can be created from single global image
-    MRF can be created from tiled images
-    MRF uses valid MRF driver
-    MRF contains triplet files
-    MRF is in the correct projection
-    MRF is correct size
-    MRF uses correct pixel size
-    MRF uses correct geographic origin
-    MRF contains correct number of overviews
-    Paletted PNG MRF contains 256 colors
-    Paletted PNG MRF matches expected colors
-    Paletted PNG MRF can be converted correctly to PNG
-    Paletted PNG MRF matches expected output file
-    RGBA JPEG MRF can be converted correctly to JPEG
-    RGBA JPEG MRF matches expected size
-    Transparent PNG empty tile can be used
-    Black JPEG empty tile can be used
-    Imagery can be reprojected to Web Mercator projection
+* PNG MRF can be produced
+* JPEG MRF can be produced
+* MRF can be created from single global image
+* MRF can be created from tiled images
+* MRF uses valid MRF driver
+* MRF contains triplet files
+* MRF is in the correct projection
+* MRF is correct size
+* MRF uses correct pixel size
+* MRF uses correct geographic origin
+* MRF contains correct number of overviews
+* Paletted PNG MRF contains 256 colors
+* Paletted PNG MRF matches expected colors
+* Paletted PNG MRF can be converted correctly to PNG
+* Paletted PNG MRF matches expected output file
+* RGBA JPEG MRF can be converted correctly to JPEG
+* RGBA JPEG MRF matches expected size
+* Transparent PNG empty tile can be used
+* Black JPEG empty tile can be used
+* Imagery can be reprojected to Web Mercator projection
 
 The following are not yet included in tests:
 
-    Granule tiles (resizing)
-    Color map manipulations
+* Granule tiles (resizing)
+* Color map manipulations
 
 ## test_configure_layer.py - tests for oe_configure_layer and related tools
 
@@ -57,29 +57,29 @@ The script will configure a layer (MODIS_Aqua_Aerosol) and generate the GetCapab
 
 The following items are tested:
 
-    WMTS cache configuration is generated
-    WMTS GetCapabilities is generated
-    WMTS staging files are created
-    TWMS cache configuration is generated
-    TWMS GetCapabilities is generated
-    TWMS GetTileService is generated
-    TWMS staging files are created
-    Layer is found in GetCapabilities files
-    Layer is found in GetTileService file
-    Layer is found in cache configuration files
-    Cache configuration contains correct pattern for layer
-    Cache configuration contains correct archive location for layer
-    No errors are reported in oe_configure_layer
-    Vertical SVG color map legend is generated
-    Horizontal SVG color map legend is generated
-    "DETECT" time is used to detect time period
+* WMTS cache configuration is generated
+* WMTS GetCapabilities is generated
+* WMTS staging files are created
+* TWMS cache configuration is generated
+* TWMS GetCapabilities is generated
+* TWMS GetTileService is generated
+* TWMS staging files are created
+* Layer is found in GetCapabilities files
+* Layer is found in GetTileService file
+* Layer is found in cache configuration files
+* Cache configuration contains correct pattern for layer
+* Cache configuration contains correct archive location for layer
+* No errors are reported in oe_configure_layer
+* Vertical SVG color map legend is generated
+* Horizontal SVG color map legend is generated
+* "DETECT" time is used to detect time period
 
 The following are not yet included in tests:
 
-    Time detection verification
-    Multi-day period detection
-    Sub-daily time period detection
-    All command line options
+* Time detection verification
+* Multi-day period detection
+* Sub-daily time period detection
+* All command line options
 
 ## oe_generate_legend.py samples
 
