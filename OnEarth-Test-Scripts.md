@@ -86,10 +86,21 @@ The following are not yet included in tests:
 Sample color maps for legend generation can be found in src/oe_generate/legend/samples
 
 Generate classification type legend:
-    oe_generate_legend.py -c sample_classifications.xml -o sample_classifications.svg
+```
+oe_generate_legend.py -c sample_classifications.xml -o sample_classifications.svg
+```
+
 Generate vertical legend with discrete values as svg with tooltips:
-    oe_generate_legend.py -c sample_discrete.xml -f svg -r vertical -o sample_discrete.svg
+```
+oe_generate_legend.py -c sample_discrete.xml -f svg -r vertical -o sample_discrete.svg
+```
+
 Generate horizontal legend with continuous range as png:
-    oe_generate_legend.py -c sample_MODIS.xml -f png -r horizontal -o sample_MODIS.png
+```
+oe_generate_legend.py -c sample_MODIS.xml -f png -r horizontal -o sample_MODIS.png
+```
+
 Generate classifications with vertical data values:
-    oe_generate_legend.py -c sample_range_class.xml -r vertical -o sample_range_class.svg
+```
+oe_generate_legend.py -c sample_range_class.xml -r vertical -o sample_range_class.svg
+```	
