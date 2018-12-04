@@ -5,7 +5,7 @@ Plan for Future OnEarth Releases
 * Modifications for stable release candidate
 * Updated configurations for OnEarth services
 
-OnEarth 2.2.x
+# OnEarth 2.2.x
 ### 2019
 * Support for WMS cloud configurations
 * Support for vector data formats in the cloud
