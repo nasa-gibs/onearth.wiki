@@ -18,7 +18,7 @@ The OnEarth module is implemented to analyze request URLs to provide detailed er
 
 Note that he response may contain multiple exceptions.  However, the HTTP status code for the first exception will be returned.  The following table outlines the success and failure cases handled by the WMTS OnEarth module.
 
-Note: Differences between OnEarth v2 and OnEarth v2 are highlighted in '''bold'''.
+Note: Differences between OnEarth v2 and OnEarth v1 are highlighted in '''bold'''.
 
 '''OnEarth v2'''
 
